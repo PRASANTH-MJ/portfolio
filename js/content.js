@@ -16,18 +16,19 @@ window.SITE = {
   // x / y: position around the centre (-1 to 1). z: depth (+ is closer). s: size.
   // icon: a name from js/icons.js, or use `text` for a lettered cube.
   tools: [
-    { name: 'Zoho One',     text: 'ZOHO',           color: '#ff5a4e', x: -.58, y: -.20, z:  60, s: 1.25 },
-    { name: 'Python',       icon: 'python',         color: '#5b9bd5', x:  .44, y: -.50, z:  90, s: 1.3  },
-    { name: 'Power BI',     text: 'BI',             color: '#f2c811', x: -.27, y: -.60, z: -60, s: 1.05 },
-    { name: 'MySQL',        icon: 'mysql',          color: '#7fb2cf', x: -.24, y: -.06, z:-160, s: .95  },
-    { name: 'BigQuery',     icon: 'googlebigquery', color: '#669df6', x:  .80, y: -.22, z:  20, s: 1.05 },
-    { name: 'Google Cloud', icon: 'googlecloud',    color: '#8ab4f8', x:  .35, y: -.16, z:-180, s: .95  },
-    { name: 'Deluge',       text: '{ }',            color: '#ff8a65', x: -.86, y:  .20, z: -40, s: .95  },
-    { name: 'JavaScript',   icon: 'javascript',     color: '#f7df1e', x: -.54, y:  .30, z:-100, s: .9   },
-    { name: 'React',        icon: 'react',          color: '#61dafb', x:  .58, y:  .16, z: -90, s: 1    },
-    { name: 'Node.js',      icon: 'nodedotjs',      color: '#6cc24a', x:  .88, y:  .30, z: -30, s: .95  },
-    { name: 'Next.js',      icon: 'nextdotjs',      color: '#ffffff', x: -.34, y:  .48, z:  40, s: .8   },
-    { name: 'Claude',       icon: 'claude',         color: '#d97757', x:  .40, y:  .50, z:  60, s: .85  }
+    { name: 'Zoho One',      text: 'ZOHO',           color: '#ff5a4e', x: -.58, y: -.20, z:  60, s: 1.25 },
+    { name: 'Claude Code',   icon: 'claudecode',         color: '#d97757', x:  .44, y: -.50, z:  90, s: 1.3  },
+    { name: 'AI Automation', text: 'AI',             color: '#ff7ad1', x: -.27, y: -.60, z: -60, s: 1.15 },
+    { name: 'Google Cloud',  icon: 'googlecloud',    color: '#8ab4f8', x:  .80, y: -.22, z:  20, s: 1.15 },
+    { name: 'Python',        icon: 'python',         color: '#5b9bd5', x:  .36, y:  .46, z:  60, s: .9   },
+    { name: 'Power BI',      text: 'BI',             color: '#f2c811', x: -.35, y:  .54, z:  40, s: .85  },
+    { name: 'BigQuery',      icon: 'googlebigquery', color: '#669df6', x:  .35, y: -.16, z:-180, s: .95  },
+    { name: 'MySQL',         icon: 'mysql',          color: '#7fb2cf', x: -.24, y: -.06, z:-160, s: .95  },
+    { name: 'Deluge',        text: '{ }',            color: '#ff8a65', x: -.86, y:  .20, z: -40, s: .95  },
+    { name: 'JavaScript',    icon: 'javascript',     color: '#f7df1e', x: -.58, y:  .26, z:-100, s: .9   },
+    { name: 'React',         icon: 'react',          color: '#61dafb', x:  .58, y:  .16, z: -90, s: 1    },
+    { name: 'Node.js',       icon: 'nodedotjs',      color: '#6cc24a', x:  .88, y:  .30, z: -30, s: .95  },
+    { name: 'Next.js',       icon: 'nextdotjs',      color: '#ffffff', x:  .70, y:  .62, z: -60, s: .8   }
   ],
 
   years: [
@@ -35,7 +36,7 @@ window.SITE = {
     { year: '2023', title: 'Data Analyst', lines: ['Phoenix 3D Metrology', 'SQL, Python and Power BI', 'Reports that ran themselves'] },
     { year: '2024', title: 'Zoho & Data Engineering', lines: ['Chelsea AiCademy', 'Zoho One, end to end', 'Data pipelines on Google Cloud'] },
     { year: '2025', title: 'Founder', lines: ['Started Data24Zone', 'Zoho, software and training', 'Coimbatore, India'] },
-    { year: '2026', title: 'Own Products', lines: ['Flowsy live on Google Play', 'Billing, gym and ERP software', 'Still building'] }
+    { year: '2026', title: 'Own Products', lines: ['Flowsy live on Google Play', 'Billing, gym and ERP software', 'AI automation with Claude Code'] }
   ],
 
   // The wall shows five columns: the first five are the top row, the next five the bottom row.
