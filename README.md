@@ -5,8 +5,8 @@ Plain HTML, CSS and JavaScript. No build step: open `index.html`, or upload the 
 - **Edit text, links, projects, years, tools:** `js/content.js`
 - **Contact heading and the line on the first screen:** `index.html`
 - **Colours:** the `:root` line in `css/style.css`; the light in each scene is `MIX` in `js/main.js`
-- **Change the portrait:** `swiftc tools/matte.swift -o /tmp/matte && /tmp/matte photo.png cutout.png`, then
-  `python tools/build_assets.py cutout.png` (needs Pillow and numpy). Crop values in the script suit the current photo.
+- **Change the photos:** run `swift tools/matte.swift photo.png matte.png` on each photo, then `python tools/build_people.py`
+  (usage is at the top of the script; needs Pillow and numpy). The crop and wall values suit the current photos.
 
 Upload `index.html`, `css`, `js` and `assets`. `tools` is not needed online.
 

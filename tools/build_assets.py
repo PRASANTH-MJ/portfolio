@@ -1,35 +1,10 @@
-"""Regenerates assets/img and assets/work.
-usage: python tools/build_assets.py <cutout.png>   (cutout = output of matte.swift)"""
+"""Regenerates the ink textures and assets/work. The photos of Prasanth are made by build_people.py.
+usage: python tools/build_assets.py"""
 import sys, os
 import numpy as np
 from PIL import Image, ImageFilter, ImageDraw
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT=ROOT+'/assets/'
 H=os.path.expanduser('~')
-im=Image.open(sys.argv[1]).convert('RGBA'); w,h=im.size; im=im.crop((4,90,w-4,h-4)); w,h=im.size
-a=np.asarray(im).astype(float)/255; rgb,al=a[...,:3],a[...,3]
-A=Image.fromarray((al*255).astype('uint8'))
-A=A.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(.8)); al=np.asarray(A)/255.
-pad=120; big=Image.new('L',(w+2*pad,h+2*pad)); big.paste(A,(pad,pad))
-# extend the body past the crop so the picture edge never gets a rim
-arr=np.asarray(big).copy(); arr[:,:pad]=arr[:,pad:pad+1]; arr[:,-pad:]=arr[:,-pad-1:-pad]; arr[-pad:]=arr[-pad-1:-pad]; big=Image.fromarray(arr)
-def rim(r,dx):
-    b=np.asarray(big.filter(ImageFilter.GaussianBlur(r)))/255.
-    b=np.roll(b,dx,1)[pad:-pad,pad:-pad]
-    return np.clip((1-b)*2,0,1)**1.6*al
-yy,xx=np.mgrid[0:h,0:w]; y=yy/h; x=xx/w
-fade=np.clip((1-y)/.22,0,1)**.8                      # dissolves into the dark at the bottom
-side=np.clip(np.minimum(x,1-x)/.09,0,1); side=np.where(y>.5,side,1)
-lum=(rgb@[.3,.59,.11])[...,None]
-def save(c,al2,name):
-    o=np.dstack([np.clip(c,0,1),np.clip(al2,0,1)]); Image.fromarray((o*255).astype('uint8')).save(OUT+'img/'+name,quality=90,method=6)
-g=lum*.35+rgb*.65; g=np.clip(g,0,1)**1.25*1.02
-g*= (1-.45*np.clip((y-.5)/.5,0,1))[...,None]
-g=g*np.array([1.04,.97,.93])
-g+=rim(16,10)[...,None]*np.array([1,.10,.06])*.95+rim(10,-8)[...,None]*np.array([1,.25,.16])*.7
-save(g,al*fade*side,'portrait.webp'); save(g,al,'portrait-full.webp')
-sh=(.25+.75*np.clip((.75-y)/.6,0,1))[...,None]          # back-lit: strongest at the crown
-s=(rim(22,14)*.55+rim(7,-4)*.6)[...,None]*np.array([1,.30,.16])*sh+.012
-save(s,al*np.clip((1-y)/.1,0,1)*side,'silhouette.webp')
 # distressed ink
 rng=np.random.default_rng(7); W,Hh=1800,620
 def noise(n): return np.asarray(Image.fromarray((rng.random((n,n*3))*255).astype('uint8')).resize((W,Hh),Image.BICUBIC))/255.

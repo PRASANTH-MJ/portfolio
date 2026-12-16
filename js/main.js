@@ -123,11 +123,11 @@
       $('heroMan').style.transform = 'translate3d(' + par.x * 16 + 'px,' + (par.y * 6 + p * H * .05) + 'px,0) scale(' + (1 + p * .12) + ')';
     },
     tools: function (p, t) {
-      var inn = ss(0, .22, p), sp = tall ? .40 : .47, vs = tall ? .34 : .5, dolly = lerp(-220, 70, p);
+      var inn = ss(0, .22, p), sp = tall ? .42 : .47, vs = tall ? .37 : .5, k = tall ? clamp(W / 520, .72, 1) : 1, dolly = lerp(-220, 70, p);
       cubes.forEach(function (q) {
         var T = q.t, e = 1 - inn, f = still ? 0 : t;
         var x = T.x * W * sp * (1 + e * .9) , y = T.y * H * vs * (1 + e * .5) + Math.sin(f * .7 + q.p) * 9, z = T.z + dolly - e * 900;
-        q.e.style.transform = 'translate3d(' + (x - par.x * (T.z + 260) * .10) + 'px,' + (y - par.y * (T.z + 260) * .06) + 'px,' + z + 'px) rotateY(' + (T.x * -32 + Math.sin(f * .5 + q.p) * 9 + par.x * 12 + e * 160) + 'deg) rotateX(' + (T.y * 22 + Math.cos(f * .43 + q.p) * 7 - par.y * 10) + 'deg) rotateZ(' + (T.x * 7) + 'deg)';
+        q.e.style.transform = 'translate3d(' + (x - par.x * (T.z + 260) * .10) + 'px,' + (y - par.y * (T.z + 260) * .06) + 'px,' + z + 'px) rotateY(' + (T.x * -32 + Math.sin(f * .5 + q.p) * 9 + par.x * 12 + e * 160) + 'deg) rotateX(' + (T.y * 22 + Math.cos(f * .43 + q.p) * 7 - par.y * 10) + 'deg) rotateZ(' + (T.x * 7) + 'deg) scale3d(' + k + ',' + k + ',' + k + ')';
         q.e.style.opacity = ss(.1, .6, inn);
       });
       bits.forEach(function (q) {
