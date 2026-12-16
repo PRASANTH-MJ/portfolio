@@ -39,10 +39,12 @@ window.SITE = {
     { year: '2026', title: 'Own Products', lines: ['Flowsy live on Google Play', 'Billing, gym and ERP software', 'AI automation with Claude Code'] }
   ],
 
-  // The wall shows five columns: the first five are the top row, the next five the bottom row.
+  // The first half of this list is the top row of the wall, the second half the bottom row. Keep an even number.
   projects: [
     { name: 'Pure Stream', kind: 'Website', img: 'purestream', text: 'Lead-generation site for an industrial water treatment company in Kerala: solutions, case studies with video, and WhatsApp enquiry forms.', link: 'https://purestreamro.com/', label: 'Visit the site' },
     { name: 'Company ERP', kind: 'Business software', img: 'erp', text: 'One place for invoices, expenses, payroll, attendance, leads and projects, with the month’s numbers on the first screen. Shown with demo data.' },
+    { name: 'Zoho One Projects', kind: '15+ delivered', img: 'zoho', text: 'More than 15 Zoho One projects completed for different industries: healthcare, immigration, services, manufacturing and more.', link: 'https://data24zone.com/zoho', label: 'See the Zoho services' },
+    { name: 'AI Booking Assistant', kind: 'Chatbot and AI agent', img: 'assistant', text: 'The Data24Zone website chatbot answers questions, shows live free times and takes people to booking. Its WhatsApp version, an AI agent built on Claude that can chat, book a session and hand over to a person, is built and tested but not live yet.', link: 'https://data24zone.com/book', label: 'Try the website chatbot' },
     { name: 'Flowsy', kind: 'Web and Android app', img: 'flowsy', text: 'Habits, tasks, money, fitness and journaling in one app, with logins, sync and subscriptions. Live on the web and on Google Play.', link: 'https://flowsy.in', label: 'Open Flowsy' },
     { name: 'Bakery Billing', kind: 'Point of sale', img: 'bakery', text: 'Fast counter billing for a kitchen with two stores: item tiles, live stock, GST totals and bills on WhatsApp. Shown with demo data.' },
     { name: 'Dynamic Dumbbells', kind: 'Website', img: 'dumbbells', text: 'Multi-page website for a Coimbatore gym and its women’s studio, with timings, fees and online membership registration.', link: 'https://dynamicdumbbels.in/', label: 'Visit the site' },

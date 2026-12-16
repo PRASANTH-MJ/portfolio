@@ -208,7 +208,7 @@
     }
   };
   // the wall turns with scroll; on phones it turns far enough to bring every column past the centre
-  function span() { return tall ? (cols - 1) / 2 * STEP : 15; }
+  function span() { return tall ? (cols - 1) / 2 * STEP : 15 + (cols - 5) * STEP / 2; }
   function ang(p) { return lerp(-span(), span(), clamp((p - .16) / .72, 0, 1)); }
   function angP(a) { return .16 + .72 * clamp((a + span()) / (2 * span()), 0, 1); }
 
